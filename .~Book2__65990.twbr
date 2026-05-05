@@ -1,0 +1,1856 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20261.26.0226.1626                               -->
+<workbook original-version='18.1' source-build='2026.1.0 (20261.26.0226.1626)' source-platform='mac' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+    <WorksheetBackgroundTransparency />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='transactions+' inline='true' name='federated.1ub4p900z05e0f1alp4af014eg7p' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='transactions' name='textscan.1tk7kjt0ek9gzf13p104m0j32jqr'>
+            <connection class='textscan' directory='/Users/user1/Desktop/bank_project' filename='transactions.csv' password='' server='' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='textscan.1tk7kjt0ek9gzf13p104m0j32jqr' name='transactions.csv' table='[transactions#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='integer' name='transaction_id' ordinal='0' />
+              <column datatype='integer' name='account_number' ordinal='1' />
+              <column datatype='date' name='transaction_date' ordinal='2' />
+              <column datatype='real' name='transaction_amount' ordinal='3' />
+              <column datatype='string' name='transaction_type' ordinal='4' />
+              <column datatype='string' name='merchant' ordinal='5' />
+              <column datatype='string' name='currency' ordinal='6' />
+            </columns>
+          </relation>
+          <relation connection='textscan.1tk7kjt0ek9gzf13p104m0j32jqr' name='accounts.csv' table='[accounts#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='integer' name='account_number' ordinal='0' />
+              <column datatype='integer' name='client_id' ordinal='1' />
+              <column datatype='string' name='account_type' ordinal='2' />
+              <column datatype='date' name='account_open_date' ordinal='3' />
+              <column datatype='real' name='account_balance' ordinal='4' />
+              <column datatype='string' name='currency' ordinal='5' />
+            </columns>
+          </relation>
+          <relation connection='textscan.1tk7kjt0ek9gzf13p104m0j32jqr' name='customers.csv' table='[customers#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='integer' name='client_id' ordinal='0' />
+              <column datatype='string' name='first_name' ordinal='1' />
+              <column datatype='string' name='last_name' ordinal='2' />
+              <column datatype='string' name='gender' ordinal='3' />
+              <column datatype='date' name='birth_date' ordinal='4' />
+              <column datatype='integer' name='phone' ordinal='5' />
+              <column datatype='string' name='email' ordinal='6' />
+              <column datatype='string' name='city' ordinal='7' />
+              <column datatype='string' name='country' ordinal='8' />
+            </columns>
+          </relation>
+          <relation connection='textscan.1tk7kjt0ek9gzf13p104m0j32jqr' name='loans.csv' table='[loans#csv]' type='table'>
+            <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+              <column datatype='integer' name='loan_id' ordinal='0' />
+              <column datatype='integer' name='client_id' ordinal='1' />
+              <column datatype='string' name='loan_type' ordinal='2' />
+              <column datatype='string' name='loan_status' ordinal='3' />
+              <column datatype='real' name='loan_amount' ordinal='4' />
+              <column datatype='integer' name='credit_score' ordinal='5' />
+              <column datatype='string' name='risk_level' ordinal='6' />
+              <column datatype='string' name='kyc_status' ordinal='7' />
+            </columns>
+          </relation>
+        </relation>
+        <cols>
+          <map key='[account_balance]' value='[accounts.csv].[account_balance]' />
+          <map key='[account_number (accounts.csv)]' value='[accounts.csv].[account_number]' />
+          <map key='[account_number]' value='[transactions.csv].[account_number]' />
+          <map key='[account_open_date]' value='[accounts.csv].[account_open_date]' />
+          <map key='[account_type]' value='[accounts.csv].[account_type]' />
+          <map key='[birth_date]' value='[customers.csv].[birth_date]' />
+          <map key='[city]' value='[customers.csv].[city]' />
+          <map key='[client_id (customers.csv)]' value='[customers.csv].[client_id]' />
+          <map key='[client_id (loans.csv)]' value='[loans.csv].[client_id]' />
+          <map key='[client_id]' value='[accounts.csv].[client_id]' />
+          <map key='[country]' value='[customers.csv].[country]' />
+          <map key='[credit_score]' value='[loans.csv].[credit_score]' />
+          <map key='[currency (accounts.csv)]' value='[accounts.csv].[currency]' />
+          <map key='[currency]' value='[transactions.csv].[currency]' />
+          <map key='[email]' value='[customers.csv].[email]' />
+          <map key='[first_name]' value='[customers.csv].[first_name]' />
+          <map key='[gender]' value='[customers.csv].[gender]' />
+          <map key='[kyc_status]' value='[loans.csv].[kyc_status]' />
+          <map key='[last_name]' value='[customers.csv].[last_name]' />
+          <map key='[loan_amount]' value='[loans.csv].[loan_amount]' />
+          <map key='[loan_id]' value='[loans.csv].[loan_id]' />
+          <map key='[loan_status]' value='[loans.csv].[loan_status]' />
+          <map key='[loan_type]' value='[loans.csv].[loan_type]' />
+          <map key='[merchant]' value='[transactions.csv].[merchant]' />
+          <map key='[phone]' value='[customers.csv].[phone]' />
+          <map key='[risk_level]' value='[loans.csv].[risk_level]' />
+          <map key='[transaction_amount]' value='[transactions.csv].[transaction_amount]' />
+          <map key='[transaction_date]' value='[transactions.csv].[transaction_date]' />
+          <map key='[transaction_id]' value='[transactions.csv].[transaction_id]' />
+          <map key='[transaction_type]' value='[transactions.csv].[transaction_type]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[transactions.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[accounts.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='character-set'>&quot;UTF-8&quot;</attribute>
+              <attribute datatype='string' name='collation'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='field-delimiter'>&quot;,&quot;</attribute>
+              <attribute datatype='string' name='header-row'>&quot;true&quot;</attribute>
+              <attribute datatype='string' name='locale'>&quot;en_US&quot;</attribute>
+              <attribute datatype='string' name='single-char'>&quot;&quot;</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>transaction_id</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[transaction_id]</local-name>
+            <parent-name>[transactions.csv]</parent-name>
+            <remote-alias>transaction_id</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>account_number</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[account_number]</local-name>
+            <parent-name>[transactions.csv]</parent-name>
+            <remote-alias>account_number</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>transaction_date</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[transaction_date]</local-name>
+            <parent-name>[transactions.csv]</parent-name>
+            <remote-alias>transaction_date</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>transaction_amount</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[transaction_amount]</local-name>
+            <parent-name>[transactions.csv]</parent-name>
+            <remote-alias>transaction_amount</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>transaction_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[transaction_type]</local-name>
+            <parent-name>[transactions.csv]</parent-name>
+            <remote-alias>transaction_type</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>merchant</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[merchant]</local-name>
+            <parent-name>[transactions.csv]</parent-name>
+            <remote-alias>merchant</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>currency</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[currency]</local-name>
+            <parent-name>[transactions.csv]</parent-name>
+            <remote-alias>currency</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>account_number</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[account_number (accounts.csv)]</local-name>
+            <parent-name>[accounts.csv]</parent-name>
+            <remote-alias>account_number</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>client_id</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[client_id]</local-name>
+            <parent-name>[accounts.csv]</parent-name>
+            <remote-alias>client_id</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>account_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[account_type]</local-name>
+            <parent-name>[accounts.csv]</parent-name>
+            <remote-alias>account_type</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>account_open_date</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[account_open_date]</local-name>
+            <parent-name>[accounts.csv]</parent-name>
+            <remote-alias>account_open_date</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>account_balance</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[account_balance]</local-name>
+            <parent-name>[accounts.csv]</parent-name>
+            <remote-alias>account_balance</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>currency</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[currency (accounts.csv)]</local-name>
+            <parent-name>[accounts.csv]</parent-name>
+            <remote-alias>currency</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>client_id</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[client_id (customers.csv)]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>client_id</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>first_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[first_name]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>first_name</remote-alias>
+            <ordinal>14</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>last_name</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[last_name]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>last_name</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>gender</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[gender]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>gender</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>birth_date</remote-name>
+            <remote-type>133</remote-type>
+            <local-name>[birth_date]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>birth_date</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Year</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>phone</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[phone]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>phone</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>email</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[email]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>email</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>city</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[city]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>city</remote-alias>
+            <ordinal>20</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>country</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[country]</local-name>
+            <parent-name>[customers.csv]</parent-name>
+            <remote-alias>country</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_id</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[loan_id]</local-name>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias>loan_id</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>client_id</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[client_id (loans.csv)]</local-name>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias>client_id</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[loan_type]</local-name>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias>loan_type</remote-alias>
+            <ordinal>24</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_status</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[loan_status]</local-name>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias>loan_status</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>loan_amount</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[loan_amount]</local-name>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias>loan_amount</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>credit_score</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[credit_score]</local-name>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias>credit_score</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>risk_level</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[risk_level]</local-name>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias>risk_level</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>kyc_status</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[kyc_status]</local-name>
+            <parent-name>[loans.csv]</parent-name>
+            <remote-alias>kyc_status</remote-alias>
+            <ordinal>29</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag='0' name='LEN_RUS' />
+            <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column aggregation='None' datatype='integer' name='[Credit Score (bin)]' role='dimension' type='quantitative'>
+        <calculation class='bin' decimals='1' formula='[credit_score]' peg='0' size='15.3' />
+      </column>
+      <column caption='accounts.csv' datatype='table' name='[__tableau_internal_object_id__].[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]' role='measure' type='quantitative' />
+      <column caption='customers.csv' datatype='table' name='[__tableau_internal_object_id__].[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]' role='measure' type='quantitative' />
+      <column caption='loans.csv' datatype='table' name='[__tableau_internal_object_id__].[loans.csv_745C7DB52B344984B27F96EA8DF81E54]' role='measure' type='quantitative' />
+      <column caption='transactions.csv' datatype='table' name='[__tableau_internal_object_id__].[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]' role='measure' type='quantitative' />
+      <column caption='Account Balance' datatype='real' name='[account_balance]' role='measure' type='quantitative' />
+      <column caption='Account Number (Accounts.Csv)' datatype='integer' name='[account_number (accounts.csv)]' role='dimension' type='ordinal' />
+      <column caption='Account Number' datatype='integer' name='[account_number]' role='dimension' type='ordinal' />
+      <column caption='Account Open Date' datatype='date' name='[account_open_date]' role='dimension' type='ordinal' />
+      <column caption='Account Type' datatype='string' name='[account_type]' role='dimension' type='nominal' />
+      <column caption='Birth Date' datatype='date' name='[birth_date]' role='dimension' type='ordinal' />
+      <column caption='City' datatype='string' name='[city]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+      <column caption='Client Id (Customers.Csv)' datatype='integer' name='[client_id (customers.csv)]' role='dimension' type='ordinal' />
+      <column caption='Client Id (Loans.Csv)' datatype='integer' name='[client_id (loans.csv)]' role='dimension' type='ordinal' />
+      <column caption='Client Id' datatype='integer' name='[client_id]' role='dimension' type='ordinal' />
+      <column caption='Country' datatype='string' name='[country]' role='dimension' semantic-role='[Country].[ISO3166_2]' type='nominal' />
+      <column caption='Credit Score' datatype='integer' name='[credit_score]' role='measure' type='quantitative' />
+      <column caption='Currency (Accounts.Csv)' datatype='string' name='[currency (accounts.csv)]' role='dimension' type='nominal' />
+      <column caption='Currency' datatype='string' name='[currency]' role='dimension' type='nominal' />
+      <column caption='Email' datatype='string' name='[email]' role='dimension' type='nominal' />
+      <column caption='First Name' datatype='string' name='[first_name]' role='dimension' type='nominal' />
+      <column caption='Gender' datatype='string' name='[gender]' role='dimension' type='nominal' />
+      <column caption='Kyc Status' datatype='string' name='[kyc_status]' role='dimension' type='nominal' />
+      <column caption='Last Name' datatype='string' name='[last_name]' role='dimension' type='nominal' />
+      <column caption='Loan Amount' datatype='real' name='[loan_amount]' role='measure' type='quantitative' />
+      <column caption='Loan Id' datatype='integer' name='[loan_id]' role='dimension' type='ordinal' />
+      <column caption='Loan Status' datatype='string' name='[loan_status]' role='dimension' type='nominal' />
+      <column caption='Loan Type' datatype='string' name='[loan_type]' role='dimension' type='nominal' />
+      <column caption='Merchant' datatype='string' name='[merchant]' role='dimension' type='nominal' />
+      <column caption='Phone' datatype='integer' name='[phone]' role='measure' type='quantitative' />
+      <column caption='Risk Level' datatype='string' name='[risk_level]' role='dimension' type='nominal' />
+      <column caption='Transaction Amount' datatype='real' name='[transaction_amount]' role='measure' type='quantitative' />
+      <column caption='Transaction Date' datatype='date' name='[transaction_date]' role='dimension' type='ordinal' />
+      <column caption='Transaction Id' datatype='integer' name='[transaction_id]' role='dimension' type='ordinal' />
+      <column caption='Transaction Type' datatype='string' name='[transaction_type]' role='dimension' type='nominal' />
+      <drill-paths>
+        <drill-path name='country, city'>
+          <field>[country]</field>
+          <field>[city]</field>
+        </drill-path>
+      </drill-paths>
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='/var/folders/g_/xz5zmm4j5yn62f4g5whqfjj40000gs/T/tableau-temp/#TableauTemp_1u107s91sydvsv13zx0vl0mgs32g.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='03/07/2026 06:23:16 AM' username='tableau_internal_user'>
+          <relation type='collection'>
+            <relation name='transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A' table='[Extract].[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]' type='table' />
+            <relation name='accounts.csv_76EA9773C4E44E7285F2CF6728C296C8' table='[Extract].[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]' type='table' />
+            <relation name='customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F' table='[Extract].[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]' type='table' />
+            <relation name='loans.csv_745C7DB52B344984B27F96EA8DF81E54' table='[Extract].[loans.csv_745C7DB52B344984B27F96EA8DF81E54]' type='table' />
+          </relation>
+          <cols>
+            <map key='[account_balance]' value='[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8].[account_balance]' />
+            <map key='[account_number (accounts.csv)]' value='[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8].[account_number]' />
+            <map key='[account_number]' value='[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A].[account_number]' />
+            <map key='[account_open_date]' value='[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8].[account_open_date]' />
+            <map key='[account_type]' value='[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8].[account_type]' />
+            <map key='[birth_date]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[birth_date]' />
+            <map key='[city]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[city]' />
+            <map key='[client_id (customers.csv)]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[client_id]' />
+            <map key='[client_id (loans.csv)]' value='[loans.csv_745C7DB52B344984B27F96EA8DF81E54].[client_id]' />
+            <map key='[client_id]' value='[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8].[client_id]' />
+            <map key='[country]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[country]' />
+            <map key='[credit_score]' value='[loans.csv_745C7DB52B344984B27F96EA8DF81E54].[credit_score]' />
+            <map key='[currency (accounts.csv)]' value='[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8].[currency]' />
+            <map key='[currency]' value='[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A].[currency]' />
+            <map key='[email]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[email]' />
+            <map key='[first_name]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[first_name]' />
+            <map key='[gender]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[gender]' />
+            <map key='[kyc_status]' value='[loans.csv_745C7DB52B344984B27F96EA8DF81E54].[kyc_status]' />
+            <map key='[last_name]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[last_name]' />
+            <map key='[loan_amount]' value='[loans.csv_745C7DB52B344984B27F96EA8DF81E54].[loan_amount]' />
+            <map key='[loan_id]' value='[loans.csv_745C7DB52B344984B27F96EA8DF81E54].[loan_id]' />
+            <map key='[loan_status]' value='[loans.csv_745C7DB52B344984B27F96EA8DF81E54].[loan_status]' />
+            <map key='[loan_type]' value='[loans.csv_745C7DB52B344984B27F96EA8DF81E54].[loan_type]' />
+            <map key='[merchant]' value='[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A].[merchant]' />
+            <map key='[phone]' value='[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F].[phone]' />
+            <map key='[risk_level]' value='[loans.csv_745C7DB52B344984B27F96EA8DF81E54].[risk_level]' />
+            <map key='[transaction_amount]' value='[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A].[transaction_amount]' />
+            <map key='[transaction_date]' value='[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A].[transaction_date]' />
+            <map key='[transaction_id]' value='[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A].[transaction_id]' />
+            <map key='[transaction_type]' value='[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A].[transaction_type]' />
+          </cols>
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>transaction_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[transaction_id]</local-name>
+              <parent-name>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</parent-name>
+              <remote-alias>transaction_id</remote-alias>
+              <ordinal>0</ordinal>
+              <family>transactions.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>120000</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>account_number</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[account_number]</local-name>
+              <parent-name>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</parent-name>
+              <remote-alias>account_number</remote-alias>
+              <ordinal>1</ordinal>
+              <family>transactions.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>120000</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>transaction_date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[transaction_date]</local-name>
+              <parent-name>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</parent-name>
+              <remote-alias>transaction_date</remote-alias>
+              <ordinal>2</ordinal>
+              <family>transactions.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>16188</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>transaction_amount</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[transaction_amount]</local-name>
+              <parent-name>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</parent-name>
+              <remote-alias>transaction_amount</remote-alias>
+              <ordinal>3</ordinal>
+              <family>transactions.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>88364</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>transaction_type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[transaction_type]</local-name>
+              <parent-name>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</parent-name>
+              <remote-alias>transaction_type</remote-alias>
+              <ordinal>4</ordinal>
+              <family>transactions.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>merchant</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[merchant]</local-name>
+              <parent-name>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</parent-name>
+              <remote-alias>merchant</remote-alias>
+              <ordinal>5</ordinal>
+              <family>transactions.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>currency</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[currency]</local-name>
+              <parent-name>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</parent-name>
+              <remote-alias>currency</remote-alias>
+              <ordinal>6</ordinal>
+              <family>transactions.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>account_number</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[account_number (accounts.csv)]</local-name>
+              <parent-name>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</parent-name>
+              <remote-alias>account_number</remote-alias>
+              <ordinal>7</ordinal>
+              <family>accounts.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>120000</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>client_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[client_id]</local-name>
+              <parent-name>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</parent-name>
+              <remote-alias>client_id</remote-alias>
+              <ordinal>8</ordinal>
+              <family>accounts.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>107349</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>account_type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[account_type]</local-name>
+              <parent-name>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</parent-name>
+              <remote-alias>account_type</remote-alias>
+              <ordinal>9</ordinal>
+              <family>accounts.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>account_open_date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[account_open_date]</local-name>
+              <parent-name>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</parent-name>
+              <remote-alias>account_open_date</remote-alias>
+              <ordinal>10</ordinal>
+              <family>accounts.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>14475</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>account_balance</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[account_balance]</local-name>
+              <parent-name>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</parent-name>
+              <remote-alias>account_balance</remote-alias>
+              <ordinal>11</ordinal>
+              <family>accounts.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>109208</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>currency</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[currency (accounts.csv)]</local-name>
+              <parent-name>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</parent-name>
+              <remote-alias>currency</remote-alias>
+              <ordinal>12</ordinal>
+              <family>accounts.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>client_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[client_id (customers.csv)]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>client_id</remote-alias>
+              <ordinal>13</ordinal>
+              <family>customers.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>112352</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>first_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[first_name]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>first_name</remote-alias>
+              <ordinal>14</ordinal>
+              <family>customers.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>13</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>last_name</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[last_name]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>last_name</remote-alias>
+              <ordinal>15</ordinal>
+              <family>customers.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>10</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>gender</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[gender]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>gender</remote-alias>
+              <ordinal>16</ordinal>
+              <family>customers.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>birth_date</remote-name>
+              <remote-type>133</remote-type>
+              <local-name>[birth_date]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>birth_date</remote-alias>
+              <ordinal>17</ordinal>
+              <family>customers.csv</family>
+              <local-type>date</local-type>
+              <aggregation>Year</aggregation>
+              <approx-count>25746</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>phone</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[phone]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>phone</remote-alias>
+              <ordinal>18</ordinal>
+              <family>customers.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>100647</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>email</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[email]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>email</remote-alias>
+              <ordinal>19</ordinal>
+              <family>customers.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>97130</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>city</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[city]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>city</remote-alias>
+              <ordinal>20</ordinal>
+              <family>customers.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>7</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>country</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[country]</local-name>
+              <parent-name>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</parent-name>
+              <remote-alias>country</remote-alias>
+              <ordinal>21</ordinal>
+              <family>customers.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>loan_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[loan_id]</local-name>
+              <parent-name>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</parent-name>
+              <remote-alias>loan_id</remote-alias>
+              <ordinal>22</ordinal>
+              <family>loans.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>54464</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>client_id</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[client_id (loans.csv)]</local-name>
+              <parent-name>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</parent-name>
+              <remote-alias>client_id</remote-alias>
+              <ordinal>23</ordinal>
+              <family>loans.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>51731</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>loan_type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[loan_type]</local-name>
+              <parent-name>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</parent-name>
+              <remote-alias>loan_type</remote-alias>
+              <ordinal>24</ordinal>
+              <family>loans.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>5</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>loan_status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[loan_status]</local-name>
+              <parent-name>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</parent-name>
+              <remote-alias>loan_status</remote-alias>
+              <ordinal>25</ordinal>
+              <family>loans.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>loan_amount</remote-name>
+              <remote-type>5</remote-type>
+              <local-name>[loan_amount]</local-name>
+              <parent-name>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</parent-name>
+              <remote-alias>loan_amount</remote-alias>
+              <ordinal>26</ordinal>
+              <family>loans.csv</family>
+              <local-type>real</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>54464</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>credit_score</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[credit_score]</local-name>
+              <parent-name>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</parent-name>
+              <remote-alias>credit_score</remote-alias>
+              <ordinal>27</ordinal>
+              <family>loans.csv</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>1416</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>risk_level</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[risk_level]</local-name>
+              <parent-name>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</parent-name>
+              <remote-alias>risk_level</remote-alias>
+              <ordinal>28</ordinal>
+              <family>loans.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>kyc_status</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[kyc_status]</local-name>
+              <parent-name>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</parent-name>
+              <remote-alias>kyc_status</remote-alias>
+              <ordinal>29</ordinal>
+              <family>loans.csv</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>4</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='0' name='LEN_RUS' />
+              <object-id>[loans.csv_745C7DB52B344984B27F96EA8DF81E54]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;United States&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='accounts.csv' id='accounts.csv_76EA9773C4E44E7285F2CF6728C296C8'>
+            <properties context=''>
+              <relation connection='textscan.1tk7kjt0ek9gzf13p104m0j32jqr' name='accounts.csv' table='[accounts#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='account_number' ordinal='0' />
+                  <column datatype='integer' name='client_id' ordinal='1' />
+                  <column datatype='string' name='account_type' ordinal='2' />
+                  <column datatype='date' name='account_open_date' ordinal='3' />
+                  <column datatype='real' name='account_balance' ordinal='4' />
+                  <column datatype='string' name='currency' ordinal='5' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='accounts.csv_76EA9773C4E44E7285F2CF6728C296C8' table='[Extract].[accounts.csv_76EA9773C4E44E7285F2CF6728C296C8]' type='table' />
+            </properties>
+          </object>
+          <object caption='customers.csv' id='customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F'>
+            <properties context=''>
+              <relation connection='textscan.1tk7kjt0ek9gzf13p104m0j32jqr' name='customers.csv' table='[customers#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='client_id' ordinal='0' />
+                  <column datatype='string' name='first_name' ordinal='1' />
+                  <column datatype='string' name='last_name' ordinal='2' />
+                  <column datatype='string' name='gender' ordinal='3' />
+                  <column datatype='date' name='birth_date' ordinal='4' />
+                  <column datatype='integer' name='phone' ordinal='5' />
+                  <column datatype='string' name='email' ordinal='6' />
+                  <column datatype='string' name='city' ordinal='7' />
+                  <column datatype='string' name='country' ordinal='8' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F' table='[Extract].[customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F]' type='table' />
+            </properties>
+          </object>
+          <object caption='loans.csv' id='loans.csv_745C7DB52B344984B27F96EA8DF81E54'>
+            <properties context=''>
+              <relation connection='textscan.1tk7kjt0ek9gzf13p104m0j32jqr' name='loans.csv' table='[loans#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='loan_id' ordinal='0' />
+                  <column datatype='integer' name='client_id' ordinal='1' />
+                  <column datatype='string' name='loan_type' ordinal='2' />
+                  <column datatype='string' name='loan_status' ordinal='3' />
+                  <column datatype='real' name='loan_amount' ordinal='4' />
+                  <column datatype='integer' name='credit_score' ordinal='5' />
+                  <column datatype='string' name='risk_level' ordinal='6' />
+                  <column datatype='string' name='kyc_status' ordinal='7' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='loans.csv_745C7DB52B344984B27F96EA8DF81E54' table='[Extract].[loans.csv_745C7DB52B344984B27F96EA8DF81E54]' type='table' />
+            </properties>
+          </object>
+          <object caption='transactions.csv' id='transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A'>
+            <properties context=''>
+              <relation connection='textscan.1tk7kjt0ek9gzf13p104m0j32jqr' name='transactions.csv' table='[transactions#csv]' type='table'>
+                <columns character-set='UTF-8' header='yes' locale='en_US' separator=','>
+                  <column datatype='integer' name='transaction_id' ordinal='0' />
+                  <column datatype='integer' name='account_number' ordinal='1' />
+                  <column datatype='date' name='transaction_date' ordinal='2' />
+                  <column datatype='real' name='transaction_amount' ordinal='3' />
+                  <column datatype='string' name='transaction_type' ordinal='4' />
+                  <column datatype='string' name='merchant' ordinal='5' />
+                  <column datatype='string' name='currency' ordinal='6' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A' table='[Extract].[transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[account_number]' />
+              <expression op='[account_number (accounts.csv)]' />
+            </expression>
+            <first-end-point object-id='transactions.csv_B8E0AD6B43CF4B10B27EAC52DFB9FC6A' />
+            <second-end-point object-id='accounts.csv_76EA9773C4E44E7285F2CF6728C296C8' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[client_id]' />
+              <expression op='[client_id (customers.csv)]' />
+            </expression>
+            <first-end-point object-id='accounts.csv_76EA9773C4E44E7285F2CF6728C296C8' />
+            <second-end-point object-id='customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[client_id (customers.csv)]' />
+              <expression op='[client_id (loans.csv)]' />
+            </expression>
+            <first-end-point object-id='customers.csv_00FD37AA6F1F45F29EB92F9424CFFE6F' />
+            <second-end-point object-id='loans.csv_745C7DB52B344984B27F96EA8DF81E54' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='Sheet 1'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Monthly Transaction Volume</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='transactions+' name='federated.1ub4p900z05e0f1alp4af014eg7p' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1ub4p900z05e0f1alp4af014eg7p'>
+            <column-instance column='[transaction_date]' derivation='Month' name='[mn:transaction_date:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[transaction_amount]' derivation='Sum' name='[sum:transaction_amount:qk]' pivot='key' type='quantitative' />
+            <column caption='Transaction Amount' datatype='real' name='[transaction_amount]' role='measure' type='quantitative' />
+            <column caption='Transaction Date' datatype='date' name='[transaction_date]' role='dimension' type='ordinal' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <format attr='height' field='[federated.1ub4p900z05e0f1alp4af014eg7p].[mn:transaction_date:ok]' value='89' />
+            <encoding attr='space' class='0' field='[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:qk]' field-type='quantitative' max='5078719.1901238589' min='4000000.0' range-type='fixed' scope='rows' type='space' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-format' field='[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:qk]' value='n#,##0,,.00M;-#,##0,,.00M' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <text column='[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='datalabel'>
+                <format attr='color-mode' value='user' />
+                <format attr='color' value='#4e79a7' />
+                <format attr='font-size' value='9' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-color' value='#4e79a7' />
+                <format attr='size' value='1.1314364671707153' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:qk]</rows>
+        <cols>[federated.1ub4p900z05e0f1alp4af014eg7p].[mn:transaction_date:ok]</cols>
+        <mark-labels>
+          <mark-label id='0' label-state='on'>
+            <tuple-reference>
+              <tuple-descriptor>
+                <pane-descriptor>
+                  <x-fields>
+                    <field>[federated.1ub4p900z05e0f1alp4af014eg7p].[mn:transaction_date:ok]</field>
+                  </x-fields>
+                  <y-fields>
+                    <field>[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:qk]</field>
+                  </y-fields>
+                </pane-descriptor>
+                <columns>
+                  <field>[federated.1ub4p900z05e0f1alp4af014eg7p].[mn:transaction_date:ok]</field>
+                  <field>[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:qk]</field>
+                </columns>
+              </tuple-descriptor>
+              <tuple>
+                <value>1</value>
+                <value>4711986.2100000018</value>
+              </tuple>
+            </tuple-reference>
+          </mark-label>
+        </mark-labels>
+      </table>
+      <simple-id uuid='{2A742280-C02A-4316-BB4B-9C26F5FE9892}' />
+    </worksheet>
+    <worksheet name='Sheet 2'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Top Cities by Transaction Volume
+</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='transactions+' name='federated.1ub4p900z05e0f1alp4af014eg7p' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1ub4p900z05e0f1alp4af014eg7p'>
+            <column caption='City' datatype='string' name='[city]' role='dimension' semantic-role='[City].[Name]' type='nominal' />
+            <column-instance column='[city]' derivation='None' name='[none:city:nk]' pivot='key' type='nominal' />
+            <column-instance column='[transaction_amount]' derivation='Sum' name='[sum:transaction_amount:qk]' pivot='key' type='quantitative' />
+            <column caption='Transaction Amount' datatype='real' name='[transaction_amount]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1ub4p900z05e0f1alp4af014eg7p].[none:city:nk]'>
+            <groupfilter function='union' user:ui-domain='relevant' user:ui-enumeration='inclusive' user:ui-marker='enumerate'>
+              <groupfilter function='member' level='[none:city:nk]' member='%null%' />
+              <groupfilter function='member' level='[none:city:nk]' member='&quot;Andijan&quot;' />
+              <groupfilter function='member' level='[none:city:nk]' member='&quot;Bukhara&quot;' />
+              <groupfilter function='member' level='[none:city:nk]' member='&quot;Fergana&quot;' />
+              <groupfilter function='member' level='[none:city:nk]' member='&quot;Namangan&quot;' />
+              <groupfilter function='member' level='[none:city:nk]' member='&quot;Samarkand&quot;' />
+              <groupfilter function='member' level='[none:city:nk]' member='&quot;Tashkent&quot;' />
+            </groupfilter>
+          </filter>
+          <slices>
+            <column>[federated.1ub4p900z05e0f1alp4af014eg7p].[none:city:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-color' value='#f1ce63' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.1ub4p900z05e0f1alp4af014eg7p].[none:city:nk]</rows>
+        <cols>[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:qk]</cols>
+      </table>
+      <simple-id uuid='{B05C1355-EFEF-4FCE-A52A-897EAB8E1166}' />
+    </worksheet>
+    <worksheet name='Sheet 3'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Account Type Usage&#10;</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='transactions+' name='federated.1ub4p900z05e0f1alp4af014eg7p' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1ub4p900z05e0f1alp4af014eg7p'>
+            <column caption='Account Type' datatype='string' name='[account_type]' role='dimension' type='nominal' />
+            <column-instance column='[account_type]' derivation='None' name='[none:account_type:nk]' pivot='key' type='nominal' />
+            <column-instance column='[transaction_amount]' derivation='Sum' name='[sum:transaction_amount:qk]' pivot='key' type='quantitative' />
+            <column caption='Transaction Amount' datatype='real' name='[transaction_amount]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' field='[federated.1ub4p900z05e0f1alp4af014eg7p].[none:account_type:nk]' value='53' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <mark-sizing mark-sizing-setting='marks-scaling-off' />
+            <encodings>
+              <color column='[federated.1ub4p900z05e0f1alp4af014eg7p].[none:account_type:nk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.4062983989715576' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:qk]</rows>
+        <cols>[federated.1ub4p900z05e0f1alp4af014eg7p].[none:account_type:nk]</cols>
+      </table>
+      <simple-id uuid='{B598D53B-C91C-403E-A01C-6CE8F6377063}' />
+    </worksheet>
+    <worksheet name='Sheet 4'>
+      <layout-options>
+        <title>
+          <formatted-text>
+            <run>Credit Score Distribution</run>
+          </formatted-text>
+        </title>
+      </layout-options>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='transactions+' name='federated.1ub4p900z05e0f1alp4af014eg7p' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1ub4p900z05e0f1alp4af014eg7p'>
+            <column aggregation='None' datatype='integer' name='[Credit Score (bin)]' role='dimension' type='quantitative'>
+              <calculation class='bin' decimals='1' formula='[credit_score]' peg='0' size='15.3' />
+            </column>
+            <column-instance column='[credit_score]' derivation='Count' name='[cnt:credit_score:qk]' pivot='key' type='quantitative' />
+            <column caption='Credit Score' datatype='integer' name='[credit_score]' role='measure' type='quantitative' />
+            <column-instance column='[Credit Score (bin)]' derivation='None' name='[none:Credit Score (bin):qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <mark-sizing custom-mark-size-in-axis-units='1.0' mark-alignment='mark-alignment-left' mark-sizing-setting='marks-scaling-on' use-custom-mark-size='false' />
+          </pane>
+        </panes>
+        <rows>[federated.1ub4p900z05e0f1alp4af014eg7p].[cnt:credit_score:qk]</rows>
+        <cols>[federated.1ub4p900z05e0f1alp4af014eg7p].[none:Credit Score (bin):qk]</cols>
+        <show-full-range>
+          <column>[federated.1ub4p900z05e0f1alp4af014eg7p].[Credit Score (bin)]</column>
+        </show-full-range>
+      </table>
+      <simple-id uuid='{9F416716-A1C0-444D-83BF-2A7B4A560A9F}' />
+    </worksheet>
+    <worksheet name='Sheet 5'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='transactions+' name='federated.1ub4p900z05e0f1alp4af014eg7p' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1ub4p900z05e0f1alp4af014eg7p'>
+            <column-instance column='[transaction_amount]' derivation='Sum' name='[sum:transaction_amount:ok]' pivot='key' type='ordinal' />
+            <column caption='Transaction Amount' datatype='real' name='[transaction_amount]' role='measure' type='quantitative' />
+          </datasource-dependencies>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='cell'>
+            <format attr='width' value='168' />
+            <format attr='height' value='5' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='height' field='[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:ok]' value='60' />
+            <format attr='height-header' value='48' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='text-format' field='[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:ok]' value='n#,##0;-#,##0' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <style>
+              <style-rule element='pane'>
+                <format attr='minwidth' value='-1' />
+                <format attr='maxwidth' value='-1' />
+                <format attr='minheight' value='-1' />
+                <format attr='maxheight' value='-1' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows />
+        <cols>[federated.1ub4p900z05e0f1alp4af014eg7p].[sum:transaction_amount:ok]</cols>
+      </table>
+      <simple-id uuid='{D0BE3752-804B-494B-9DBD-B03320C61F1A}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Dashboard 1'>
+      <style />
+      <size maxheight='860' maxwidth='650' minheight='560' minwidth='420' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='87061' id='12' param='horz' type-v2='layout-flow' w='97538' x='1231' y='11661'>
+            <zone h='87061' id='9' param='horz' type-v2='layout-flow' w='92615' x='1231' y='11661'>
+              <zone h='87061' id='7' type-v2='layout-basic' w='92615' x='1231' y='11661'>
+                <zone h='43530' id='3' name='Sheet 1' w='46309' x='47537' y='55192'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='43531' id='5' name='Sheet 4' w='46309' x='47537' y='11661'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='43531' id='10' name='Sheet 3' w='46306' x='1231' y='11661'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+                <zone h='43530' id='14' name='Sheet 2' w='46306' x='1231' y='55192'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                  </zone-style>
+                </zone>
+              </zone>
+            </zone>
+            <zone fixed-size='32' h='87061' id='11' is-fixed='true' param='vert' type-v2='layout-flow' w='4923' x='93846' y='11661'>
+              <zone h='16933' id='13' name='Sheet 3' pane-specification-id='0' param='[federated.1ub4p900z05e0f1alp4af014eg7p].[none:account_type:nk]' type-v2='color' w='4923' x='93846' y='11661'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone forceUpdate='true' h='10383' id='15' type-v2='text' w='97538' x='1231' y='1278'>
+            <formatted-text>
+              <run bold='true' fontcolor='#4e79a7' fontsize='24'>Bank Financial Analytics Dashboard</run>
+            </formatted-text>
+            <zone-style>
+              <format attr='border-color' value='#000000' />
+              <format attr='border-style' value='none' />
+              <format attr='border-width' value='0' />
+              <format attr='margin' value='4' />
+            </zone-style>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout active='true' name='Tablet'>
+          <size sizing-mode='automatic' />
+          <zones>
+            <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='87126' id='12' param='horz' type-v2='layout-flow' w='98438' x='781' y='11632'>
+                <zone h='87126' id='9' param='horz' type-v2='layout-flow' w='98438' x='781' y='11632'>
+                  <zone h='87126' id='7' type-v2='layout-basic' w='98438' x='781' y='11632'>
+                    <zone h='43563' id='3' name='Sheet 1' w='49222' x='49997' y='55195'>
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                      </zone-style>
+                    </zone>
+                    <zone h='43563' id='5' name='Sheet 4' w='49219' x='50000' y='11632'>
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                      </zone-style>
+                    </zone>
+                    <zone h='43563' id='10' name='Sheet 3' w='49219' x='781' y='11632'>
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                      </zone-style>
+                    </zone>
+                    <zone h='43563' id='14' name='Sheet 2' w='49216' x='781' y='55195'>
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                      </zone-style>
+                    </zone>
+                  </zone>
+                </zone>
+              </zone>
+              <zone forceUpdate='true' h='10390' id='15' type-v2='text' w='98438' x='781' y='1242'>
+                <formatted-text>
+                  <run bold='true' fontcolor='#4e79a7' fontsize='24'>Bank Financial Analytics Dashboard</run>
+                </formatted-text>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+            <zone fixed-size='32' h='32298' id='11' is-fixed='true' param='vert' type-v2='layout-flow' w='3125' x='93652' y='7764'>
+              <zone h='16459' id='13' name='Sheet 3' pane-specification-id='0' param='[federated.1ub4p900z05e0f1alp4af014eg7p].[none:account_type:nk]' type-v2='color' w='3125' x='93652' y='7764'>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zones>
+        </devicelayout>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='1300' minheight='1300' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='17' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98770' id='16' param='vert' type-v2='layout-flow' w='95734' x='2133' y='615'>
+                <zone forceUpdate='true' h='5079' id='15' type-v2='text' w='95734' x='2133' y='615'>
+                  <formatted-text>
+                    <run bold='true' fontcolor='#4e79a7' fontsize='24'>Bank Financial Analytics Dashboard</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='22153' id='10' is-fixed='true' name='Sheet 3' w='95734' x='2133' y='5694'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone h='5079' id='13' name='Sheet 3' pane-specification-id='0' param='[federated.1ub4p900z05e0f1alp4af014eg7p].[none:account_type:nk]' type-v2='color' w='95734' x='2133' y='27847'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='22153' id='5' is-fixed='true' name='Sheet 4' w='95734' x='2133' y='32926'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='22153' id='14' is-fixed='true' name='Sheet 2' w='95734' x='2133' y='55079'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='22153' id='3' is-fixed='true' name='Sheet 1' w='95734' x='2133' y='77232'>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{BFC65674-DDC5-4C7B-AEDA-032D2B3C7D10}' />
+    </dashboard>
+  </dashboards>
+  <windows source-height='30'>
+    <window class='worksheet' name='Sheet 2'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{8A8D6140-DE02-4DB2-85E7-958D322CB36A}' />
+    </window>
+    <window class='worksheet' name='Sheet 3'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.1ub4p900z05e0f1alp4af014eg7p].[none:account_type:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{656174CD-B608-4D29-A1C5-269143D590E8}' />
+    </window>
+    <window class='worksheet' name='Sheet 4'>
+      <cards>
+        <edge name='left'>
+          <strip size='107'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{81BC7A9B-B23B-40C0-BD20-48306FF09BFE}' />
+    </window>
+    <window class='worksheet' name='Sheet 1'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{F74B48F2-455B-4409-9143-6CDA44CD46DF}' />
+    </window>
+    <window class='dashboard' maximized='true' name='Dashboard 1'>
+      <viewpoints>
+        <viewpoint name='Sheet 1'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Sheet 2'>
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name='Sheet 3' />
+        <viewpoint name='Sheet 4'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='11' />
+      <simple-id uuid='{C1B4ED1E-9670-4BED-BB42-71DC8E7C9C43}' />
+    </window>
+    <window class='worksheet' name='Sheet 5'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='31'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid='{C5716B26-01B7-491B-A420-2C93C6BF5BDA}' />
+    </window>
+  </windows>
+</workbook>
