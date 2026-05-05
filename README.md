@@ -19,4 +19,4 @@ This project analyzes bank data such as customers, loans, and transactions.
 
 ## Author
 
-Your Name
+Xushnud
